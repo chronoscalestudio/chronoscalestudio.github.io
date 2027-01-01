@@ -1,5 +1,230 @@
 [
   {
+    "id": "audionoten",
+    "title": "Audio zu MIDI · Gesang als Noten",
+    "category": "Audio & MIDI",
+    "track": "freya",
+    "steps": [
+      [
+        "Zwei Spuren",
+        "Wähle einen Gesangsclip im Arranger.",
+        "Die Zielspur ist eine Instrumentenspur. Auch ein Sample aus dem Browser funktioniert."
+      ],
+      [
+        "Original behalten",
+        "Halte beim Ziehen Strg gedrückt.",
+        "So entsteht eine Kopie. Ohne Strg verschiebst du den Clip im Arranger."
+      ],
+      [
+        "Auf die MIDI-Spur",
+        "Lass bei „→ Noten“ los.",
+        "Bleibt die Umwandlung aus? Lass die Alt-Taste beim Ablegen frei."
+      ],
+      [
+        "Automatische Erkennung",
+        "Warte, bis die Streifen verschwinden.",
+        "Das Studio liest den hörbaren Ausschnitt mit seinen Schnitten und Dehnungen."
+      ],
+      [
+        "Noten prüfen",
+        "Öffne den MIDI-Clip per Doppelklick.",
+        "Vergleiche Tonhöhen und Längen im Pianoroll. Wähle als Nächstes ein Instrument."
+      ]
+    ],
+    "poster": "audionoten.webp",
+    "duration": 30,
+    "starts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "spoken": true,
+    "notes": "Nimm eine kurze Gesangsaufnahme. Darunter brauchst du eine Instrumentenspur für die Noten. Halte Steuerung gedrückt, wenn du die Aufnahme behalten möchtest. Zieh den Clip auf die Instrumentenspur. Bei „Noten“ lässt du los. Die Streifen wandern. Das Studio erkennt Melodie, Akkorde oder Schlagzeug. Öffne die neuen Noten mit einem Doppelklick. Prüfe die Melodie im Pianoroll.",
+    "keywords": "Audio zu MIDI Gesang umwandeln"
+  },
+  {
+    "id": "midiklang",
+    "title": "MIDI zu Audio · Dein Instrument",
+    "category": "Audio & MIDI",
+    "track": "nacht",
+    "steps": [
+      [
+        "Die richtige Spur",
+        "Wähle die Instrumentenspur mit den Noten.",
+        "Schau unter „Geräte“ nach, ob schon ein Instrument auf der Spur liegt."
+      ],
+      [
+        "Klang wählen",
+        "Doppelklicke im Browser auf dein Instrument.",
+        "Im Beispiel laden wir Swarm Synth auf die leere Spur. Du kannst einen anderen Klang wählen."
+      ],
+      [
+        "Einzeln hören",
+        "Schalte den Gesang mit M stumm und drücke Play.",
+        "Die Noten steuern jetzt das Instrument. Wie es klingen soll, stellst du vor dem Umwandeln ein."
+      ],
+      [
+        "Welle erzeugen",
+        "Zieh den MIDI-Clip mit Strg auf eine Audiospur.",
+        "Lass bei „→ Audio“ los. So bleiben die Noten auf der Instrumentenspur erhalten."
+      ],
+      [
+        "Ergebnis anhören",
+        "Schalte die MIDI-Spur stumm und höre den neuen Clip.",
+        "Instrument und Effekte sind enthalten. Fader und Panorama der Quellspur bleiben außen vor."
+      ]
+    ],
+    "poster": "midiklang.webp",
+    "duration": 30,
+    "starts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "spoken": true,
+    "notes": "Wähle die Spur mit den neuen Noten. Hier fehlt noch das Instrument. Öffne die Instrumente im Browser. Wähle dein Instrument mit einem Doppelklick. Schalte die Gesangsspur stumm und hör dir die Melodie mit dem Instrument an. Zieh den Notenclip mit gedrückter Steuerung auf eine Audiospur. Bei „Audio“ loslassen. Die neue Welle enthält dein Instrument und die Effekte. Die Noten bleiben erhalten.",
+    "keywords": "MIDI zu Audio Rendern Instrument Bouncen"
+  },
+  {
+    "id": "notenweg",
+    "title": "Noten zurückholen · Menü und Launcher",
+    "category": "Audio & MIDI",
+    "track": "glut",
+    "steps": [
+      [
+        "Erkennung berichtigen",
+        "Sind aus einer einzelnen Stimme Akkorde geworden?",
+        "Gehe für einen neuen Versuch zurück zur ursprünglichen Gesangsaufnahme."
+      ],
+      [
+        "Kontextmenü",
+        "Rechtsklick auf den Audioclip im Arranger.",
+        "Öffne „In Noten umwandeln“. Hier kannst du die Erkennung selbst festlegen."
+      ],
+      [
+        "Eine Stimme",
+        "Wähle „Melodie (eine Stimme)“.",
+        "Die Noten erscheinen auf einer neuen Spur darunter. Wähle dort dein Instrument."
+      ],
+      [
+        "Clip-Launcher",
+        "Zieh die Noten in eine freie Audiozelle.",
+        "Hier ziehen wir aus dem Arranger in den Clip-Launcher. Der Clip im Arranger bleibt."
+      ],
+      [
+        "Der Rückweg",
+        "Zieh den unveränderten Clip mit ♪ in eine MIDI-Zelle.",
+        "Bei einem so erzeugten Audioclip holt das Studio die Originalnoten zurück."
+      ]
+    ],
+    "poster": "notenweg.webp",
+    "duration": 30,
+    "starts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "spoken": true,
+    "notes": "Hat das Studio die Stimme als Akkorde erkannt? Dann wähle die Melodie selbst. Klick mit rechts auf die Aufnahme. Öffne „In Noten umwandeln“. Wähle „Melodie“ für eine Stimme. Die Noten landen auf einer neuen Spur. Auch im Clip-Launcher kannst du Noten in eine freie Audiozelle ziehen. Zieh den Clip mit der Musiknote zurück. So bekommst du die ursprünglichen Noten wieder.",
+    "keywords": "Audio MIDI Clip-Launcher zurück"
+  },
+  {
+    "id": "acapella",
+    "title": "A cappella · Gesang im Projekttempo",
+    "category": "Tempo",
+    "track": "freya",
+    "steps": [
+      [
+        "Ausgangstempo",
+        "Lass das Projekt auf 120 BPM.",
+        "Unser Beispiel ist eine lange Gesangsspur, aufgenommen zu einem Klick mit 134 BPM."
+      ],
+      [
+        "Ablegen",
+        "Zieh die Datei aus dem Browser an den gewünschten Takt.",
+        "Ziel ist eine Audiospur oder eine Audiozelle im Clip-Launcher. Der Clip erscheint sofort."
+      ],
+      [
+        "Analyse",
+        "Achte unten auf „sucht das Tempo …“.",
+        "Das dauert je nach Länge. Erkennt das Studio kein sicheres Tempo, bleibt der Gesang unverändert."
+      ],
+      [
+        "Tempo angleichen",
+        "Lies im Streifen „134 BPM, läuft jetzt mit 120“.",
+        "Bei „von selbst anpassen“ wird der Gesang hier länger. Die Tonhöhe bleibt gleich."
+      ],
+      [
+        "Erster Taktschlag",
+        "Schalte „Metro“ ein und höre die Eins mit.",
+        "Der nächstgelegene Taktstrich zählt. Ein Auftakt darf davor liegen."
+      ]
+    ],
+    "poster": "acapella.webp",
+    "duration": 30,
+    "starts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "spoken": true,
+    "notes": "Dein Projekt läuft mit hundertzwanzig Schlägen pro Minute. Im Browser liegt der Gesang. Zieh die Aufnahme auf eine Audiospur. Unten sucht das Studio das Tempo. Bei langen Aufnahmen kann das dauern. Aus hundertvierunddreißig werden hundertzwanzig. Die Tonhöhe bleibt gleich. Die erste Eins sitzt am nächsten Taktstrich zur Maus. Hör mit dem Metronom nach.",
+    "keywords": "Acapella A-cappella Gesang Tempo anpassen BPM"
+  },
+  {
+    "id": "eins",
+    "title": "A cappella · Tempo und Eins korrigieren",
+    "category": "Tempo",
+    "track": "nacht",
+    "steps": [
+      [
+        "Streifen öffnen",
+        "Fahr mit der Maus über den kleinen Streifen.",
+        "Nach 15 Sekunden klappt er ein. Unter „⋯“ wählst du die Regel fürs nächste Ablegen."
+      ],
+      [
+        "Wer folgt wem?",
+        "Wähle, ob das Projekt dem Gesang folgen soll.",
+        "„So lassen“ erhält beide Tempi. „Projekt auf 134“ setzt hier das ganze Projekt auf 134 BPM."
+      ],
+      [
+        "Halb oder doppelt",
+        "Korrigiere die erkannte Zahl mit ÷2 oder ×2.",
+        "Beispiel mit 134 BPM im Original. Aus 268 wird mit ÷2 wieder 134, aus 67 mit ×2 ebenfalls."
+      ],
+      [
+        "Eins verschieben",
+        "Klick bei einer zu späten Eins auf den linken Pfeil.",
+        "Jeder Klick verschiebt die Aufnahme um eine Achtelnote. Bei einer zu frühen Eins nimm den rechten Pfeil."
+      ],
+      [
+        "Tempokarte und Rückweg",
+        "Bei unklarem Tempo hilft die „Tempokarte“.",
+        "Strg + Z direkt nach der Anpassung nimmt sie in einem Schritt zurück. Der Clip bleibt liegen."
+      ]
+    ],
+    "poster": "eins.webp",
+    "duration": 30,
+    "starts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "spoken": true,
+    "notes": "Fahr unten über den kleinen Streifen. Jetzt siehst du die Einstellungen für den Gesang. Mit „So lassen“ bleibt das Originaltempo. Mit „Projekt auf hundertvierunddreißig“ folgt das Projekt. Zählt das Studio doppelt so schnell? Halbiere die Zahl. Im umgekehrten Fall verdopple sie. Kommt die Eins zu spät? Der linke Pfeil verschiebt sie eine Achtel nach vorn. Bei freiem Gesang hilft die Tempokarte. Mit Steuerung und Z machst du die Anpassung rückgängig.",
+    "keywords": "Acapella A-cappella Tempokarte Tempo Streifen Eins"
+  },
+  {
     "id": "mikrofon",
     "title": "Das Mikrofon aufnehmen",
     "category": "Aufnahme",

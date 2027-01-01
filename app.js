@@ -12,18 +12,20 @@ const mb=n=>(n/1048576).toLocaleString('de-DE',{maximumFractionDigits:1})+' MiB'
 const toDate=s=>new Date(s).toLocaleDateString('de-DE',{timeZone:'Europe/Berlin'});
 const trackNames={freya:'Freyas Erwachen',glut:'Glutstrom',nacht:'Nachthimmel'};
 const posters={noten:'pianoroll_ueberblick.png',tonart:'tonhoehen_ueberblick.png',schnitt:'audio_ueberblick.png'};
-const topics=['Alle','Audio-Editor','Münder','Instrumente','Clip-Launcher','Pianoroll','Aufnahme','FLUX','Eigene'];
+const topics=['Alle','Audio & MIDI','Tempo','Audio-Editor','Münder','Instrumente','Clip-Launcher','Pianoroll','Aufnahme','FLUX','Eigene'];
 let topic='Alle';
 const stamp=secs=>Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
-const normalizeLesson=v=>v.toLowerCase().replace(/seitenwerk/g,'saitenwerk').replace(/ü|ue/g,'u').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-const topicsOf=l=>[l.title,l.category,l.notes,...(l.steps||[]).flat()].join(' ');
+const normalizeLesson=v=>v.toLowerCase().replace(/a[ -]?cap{1,2}ella/g,'acappella').replace(/seitenwerk/g,'saitenwerk').replace(/ü|ue/g,'u').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const topicsOf=l=>[l.title,l.category,l.notes,l.keywords,...(l.steps||[]).flat()].join(' ');
 const chapter=(l,i)=>l.starts?.[i]??i*5;
 function allLessons(){return [...lessons,...state.items.filter(x=>x.channel==='tutorial')]}
 function renderLessons(){
- const q=$('#find').value.trim().split(/\s+/).map(normalizeLesson);
+ const query=$('#find').value.trim();
+ const phrase=normalizeLesson(query);
+ const q=['audiozumidi','midizuaudio','gesangalsnoten'].includes(phrase)?[phrase]:query.split(/\s+/).map(normalizeLesson);
  const filtered=allLessons().filter(l=>{
   const hay=normalizeLesson(topicsOf(l));
-  return (topic==='Alle'||(l.category||'').includes(topic)||(topic==='Clip-Launcher'&&['launcher','stuecke'].includes(l.id))||(topic==='Pianoroll'&&l.id==='tonart'))&&q.every(word=>word==='mund'?topicsOf(l).split(/[^A-Za-zÄÖÜäöü]+/).some(s=>normalizeLesson(s).includes(word)):hay.includes(word));
+  return (topic==='Alle'||(l.category||'').includes(topic)||(topic==='Clip-Launcher'&&['launcher','stuecke','notenweg','acapella'].includes(l.id))||(topic==='Pianoroll'&&l.id==='tonart'))&&q.every(word=>word==='mund'?topicsOf(l).split(/[^A-Za-zÄÖÜäöü]+/).some(s=>normalizeLesson(s).includes(word)):hay.includes(word));
  });
  $('#videos').innerHTML=filtered.map((l,i)=>'<button class="lesson" data-video="'+i+'"><div class="thumb"><img loading="lazy" alt="" src="./assets/'+esc(l.poster||posters[l.id]||'klang.webp')+'"><i>'+icon('play')+'</i><small>'+(l.steps?stamp(l.duration||15):esc(l.name.split('.').pop().toUpperCase()))+'</small></div><small>'+esc(l.category||'Studio')+(l.spoken?' · Vertont':'')+'</small><strong>'+esc(l.title)+'</strong></button>').join('');
  all('[data-video]').forEach(b=>b.onclick=()=>watch(filtered[b.dataset.video]));
@@ -38,6 +40,16 @@ function watch(l){
  const path=l.steps?'./assets/'+l.id+'.mp4':l.folder?'./assets/'+l.id+'.'+l.ext:apiFile(l);
  const captions=l.steps||l.captions?'<track label="Deutsch" srclang="de" kind="captions" src="./assets/'+l.id+'.vtt">':'';
  let html='<video controls playsinline preload="metadata" src="'+path+'">'+captions+'</video>';
+ const pathIds=[['audionoten','midiklang','notenweg'],['acapella','eins']].find(ids=>ids.includes(l.id));
+ if(pathIds){
+  const at=pathIds.indexOf(l.id);
+  const series=pathIds.map(id=>lessons.find(x=>x.id===id));
+  const link=(i,label)=>series[i]?'<button type="button" class="gold" data-part="'+i+'" title="'+esc(series[i].title)+'">'+label+'</button>':'<span></span>';
+  html+='<div role="group" class="lessonSteps" aria-label="Filmreihe">'+link(at-1,'← Zurück')+'<span>'+esc(l.category)+' · '+(at+1)+' / '+series.length+'</span>'+link(at+1,'Weiter →')+'</div>';
+ }
+ if(l.id==='midiklang')html+='<p class="voiceNote">Alternativ im Arranger per Rechtsklick „In Audio umwandeln“ wählen. Dabei entsteht eine neue Spur und der MIDI-Clip wird stummgeschaltet.</p>';
+ if(l.id==='eins')html+='<p class="voiceNote">„Eins?“ in Orange bedeutet, dass der erste Taktschlag unsicher ist. Unter „⋯“ stellst du die Regel fürs nächste Ablegen ein. Mit Umschalt beim Loslassen kehrst du sie für diese Datei um.</p>';
+ if(l.id==='acapella')html+='<p class="voiceNote">Clip schon im Projekt? Nutze im Audio-Editor „Tempo“ und dann „Sample an DAW-Tempo anpassen“.</p>';
  if(l.id==='stuecke')html+='<p class="voiceNote">Achte auf die Auswahl. Sind in „Tonhöhen“ Noten markiert, verbindet Strg + J diese Noten. Für diese Übung wählst du Audiostücke.</p>';
  if(l.spoken)html+='<p class="voiceNote">Animierte Anleitung mit deutscher KI-Stimme. Du hörst „'+esc(trackNames[l.track])+'“ als Begleitmusik.</p>';
  if(l.steps)html+='<ol class="chapters">'+l.steps.map(([action,t,b],i)=>'<li><button class="gold" data-step="'+i+'">'+stamp(chapter(l,i))+' · '+esc(action)+'</button> · '+esc(t)+' '+esc(b)+'</li>').join('')+'</ol>';
@@ -45,6 +57,10 @@ function watch(l){
  html+='<div class="btnrow">'+textLink(path+(l.steps||l.folder?'':'?download=1'),'Video speichern')+(l.steps?textLink('./assets/'+l.id+'.vtt','Untertitel')+textLink('./assets/'+l.track+'.mid','MIDI zur Musik','file'):l.captions?textLink('./assets/'+l.id+'.vtt','Untertitel'):'')+'</div>';
  openDialog(l.title,html);
  const video=$('#content video'),marks=all('[data-step]');
+ if(pathIds)all('[data-part]').forEach(b=>b.onclick=()=>{
+  const other=lessons.find(x=>x.id===pathIds[Number(b.dataset.part)]);
+  if(other){video.pause();watch(other);$('#content video').focus({preventScroll:true})}
+ });
  const play=()=>video.play().catch(()=>{});
  const update=()=>marks.forEach((b,i)=>{
   if(video.currentTime>=chapter(l,i)&&(i+1===marks.length||video.currentTime<chapter(l,i+1)))b.setAttribute('aria-current','step');

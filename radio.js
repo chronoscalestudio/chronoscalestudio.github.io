@@ -94,7 +94,7 @@ export function radio(play){
    items=[];while(pool.some(g=>g.length))for(const group of pool)if(group.length)items.push(group.shift())
   }
   i=0;n=4;headline();list();
-  $('#asof').textContent=local?'Aus dem Studio · Version 0.0.23.102, Zwischenstand 29':
+  $('#asof').textContent=local?'Aus dem Studio · Version 0.0.23.102, Zwischenstand 30':
     (feed.updated?(emergency?'GDACS-Ausgabe vom ':'Ausgabe vom ')+date(feed.updated)+' · Ortszeit':'Noch keine Ausgabe')+
     (busy?' · Abruf läuft …':error?' · Offline oder Abruf fehlgeschlagen':'')+
     (feed.failures.length?' · Letzter Abruf unvollständig ('+feed.failures.join(', ')+')':'');

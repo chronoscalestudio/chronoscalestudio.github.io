@@ -1,6 +1,26 @@
 [
   {
-    "title": "Neu im Studio · So nimmst du dein Mikrofon auf",
+    "title": "Gesang als MIDI · Zieh einen Audioclip auf eine Instrumentenspur. Mit Strg bleibt das Original.",
+    "target": "audionoten"
+  },
+  {
+    "title": "Vom MIDI-Clip zur Welle · Wähle dein Instrument und zieh die Noten auf eine Audiospur.",
+    "target": "midiklang"
+  },
+  {
+    "title": "Melodie statt Akkorde · Erkennung ändern und im Clip-Launcher die ursprünglichen Noten zurückholen.",
+    "target": "notenweg"
+  },
+  {
+    "title": "Zwischenstand 30 · So passt sich eine lange Gesangsspur dem Projekttempo an.",
+    "target": "acapella"
+  },
+  {
+    "title": "Die Eins kommt zu spät? Im unteren Streifen kannst du sie um eine Achtelnote verschieben.",
+    "target": "eins"
+  },
+  {
+    "title": "Aufnahme · So nimmst du dein Mikrofon auf",
     "target": "mikrofon"
   },
   {
