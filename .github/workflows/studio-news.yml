@@ -1,0 +1,40 @@
+name: ChronoScaleStudio Ticker
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/studio-news.yml'
+      - 'Nachrichten/feeds.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: studio-ticker
+  cancel-in-progress: false
+jobs:
+  sammeln:
+    if: github.repository == 'chronoscalestudio/chronoscalestudio.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: |
+            Nachrichten/feeds.mjs
+            assets/nachrichten.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Schlagzeilen und Veranstaltungen abrufen
+        run: node Nachrichten/feeds.mjs assets/nachrichten.json
+      - name: Nur geänderte Ausgabe übernehmen
+        run: |
+          set -eu
+          git add -- assets/nachrichten.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Ticker aktualisieren'
+          git push origin HEAD:main
