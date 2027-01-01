@@ -1,0 +1,99 @@
+/* Studio-Ticker */
+.ticker{position:relative;z-index:2;border-bottom:1px solid #ffffff12;background:#0e0e0f}
+.dial,.tuner,.tickControls,.tuning,#sources,.geoButtons,.matches,#agenda,#channels,.spotClock{display:flex;align-items:center}
+.dial{gap:20px;min-height:45px;font-size:13px;font-weight:510;color:#d9d7d4}
+.tuner{gap:8px;color:var(--gold);max-width:175px}
+.tuner b{height:6px;width:6px;background:var(--gold);border-radius:100%;box-shadow:0 0 11px #ffa72e;flex:none}
+.tuner select{background:#0e0e0f;border:none;font-weight:660;cursor:pointer;field-sizing:content;max-width:155px;height:36px}
+.tuner select option{background:#111;color:#fff}
+#headline{min-width:0;flex:1}
+#headline>*{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}
+.tickControls button{width:30px;display:grid;place-items:center;height:35px;font-size:22px}
+#pauseStories svg{width:14px;height:14px}
+.weatherLink{border-left:1px solid #ffffff28;padding-left:22px;color:#76e4d7}
+#wallClock{font-variant-numeric:tabular-nums;color:#b9b8bd}
+#news .titleRow,#surf .titleRow{justify-content:space-between;margin-bottom:32px}
+#news h2,#surf h2,#news .textAction,#surf .textAction{margin:0}
+#channels{gap:7px;flex-wrap:wrap}
+#channels button,.matches button{border:1px solid #ffffff28;padding:11px 15px;border-radius:8px;font-size:14px;font-weight:550}
+#channels button[aria-pressed=true]{color:#150c02;background:var(--accent);border-color:transparent}
+.tuning,#sources,.geoButtons,.matches,#agenda{flex-wrap:wrap;gap:12px 20px}
+.tuning,#asof,#sources,#agenda small,.forecastInfo,.forecastStatus,#geoStatus,#stories small,#stories span{font-size:.83rem;color:#aba9b1;line-height:1.55}
+.tuning{margin:22px 0 16px}
+#news #reloadNews{font-size:14px}
+#stories{border-top:1px solid #ffffff26;margin-bottom:20px}
+#stories>*{display:grid;align-items:center;gap:21px;width:100%;grid-template-columns:125px 1fr minmax(140px,22%) 24px;text-align:left;line-height:1.52;border-bottom:1px solid #ffffff20;padding:21px 0;overflow-wrap:anywhere}
+#stories strong{font-weight:550}
+#stories span{font-variant-numeric:tabular-nums}
+#stories i{color:var(--gold);font-size:20px}
+#sources{margin-top:22px}#sources a{color:#e5e3df}
+#news :is(select,input),#surf :is(select,input){display:block;font-size:.94rem;background:#121214;border:1px solid #ffffff2b;height:46px;padding:0 12px;border-radius:9px;color:white;min-width:0;width:100%}
+#news select{width:auto;height:38px;max-width:100%}
+#agenda{margin-bottom:20px}#agenda label:first-child{flex:1 1 270px}#agenda small{width:100%}
+#agenda label,.spotOptions label{font-size:.8rem;color:var(--dim);line-height:2.1;min-width:0}
+#surf{--ocean:#81e7d9;background:#080b0c}
+#surf .kicker,#surf .textAction,#surf .forecastInfo a,#forecastStatus button,.matches button:hover{color:var(--ocean)}
+#sources a:hover,#surf a:hover,#surf button:hover{color:white}
+.coast{overflow:hidden;border-radius:20px;border:1px solid #ffffff20;background:#101416}
+.scenic{position:relative;background:linear-gradient(90deg,rgba(0,8,12,.84),rgba(4,23,26,.36) 50%,transparent 85%),url(./assets/surf.webp) center 46%/cover;color:#fff;padding:clamp(24px,4vw,60px);min-height:320px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#spotRegion{letter-spacing:.13em;text-transform:uppercase;font-size:13px;font-weight:630;color:var(--ocean);margin-bottom:10px}
+.scenic #spotName{font-size:clamp(2rem,4vw,4.6rem);font-weight:650;letter-spacing:-.052em;line-height:1.06;max-width:76%;overflow-wrap:anywhere}
+.spotClock{margin:20px 0 27px;gap:12px;flex-wrap:wrap;color:#e3e7e8;font-size:14px}
+.spotClock time{font-size:1.4rem;letter-spacing:-.03em;color:white;font-variant-numeric:tabular-nums}
+#surf #forecast{background:var(--ocean);color:#082521;padding:0 18px;font-size:.95rem;min-height:43px}
+.spotOptions,.measures,.locality{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:22px 3%}
+.measures{grid-template-columns:repeat(auto-fit,minmax(195px,1fr));border-top:1px solid #ffffff19}
+.measures div{display:grid;gap:6px}
+.measures strong{font-size:clamp(1.38rem,2.1vw,2.3rem);letter-spacing:-.04em;font-weight:580}
+.measures span,.measures small{color:#c3d2d3;font-size:.84rem}
+.measures span{color:var(--ocean)}
+.measures:empty,.matches:empty,.forecastStatus:empty{display:none}
+.forecastStatus,#spotMatches{padding:0 3% 22px}
+.locality{grid-template-columns:1fr 1.15fr;padding:40px 0 24px;gap:35px}
+#surf .locality h3{margin:0 0 8px}#surf .locality p{font-size:1rem;margin:0;color:#c2c3c4}
+#townForm{display:flex;gap:10px}#townForm .button{min-height:46px;padding:0 16px}
+.geoButtons{margin:12px 0 6px;font-size:.88rem}
+.matches{font-size:.9rem;max-height:210px;overflow:auto;gap:7px}
+.matches button{padding:9px 13px;text-align:left}
+.forecastInfo{border-top:1px solid #ffffff20;padding-top:20px}
+#surf .forecastInfo details{border:none;margin-top:8px}#surf .forecastInfo summary,#surf .forecastInfo p{font-size:.87rem}
+@media(min-width:821px) and (max-width:1100px){
+ #burger{display:block;padding:7px}.end{gap:12px}.topbar{gap:8px}
+ nav{display:none;position:absolute;top:100%;left:0;width:100%;background:#0b0b0c;height:auto;padding:5px 5% 22px;box-shadow:0 18px 30px #0006}nav.open{display:block}nav a{padding:18px 0;border-bottom:1px solid var(--line);font-size:1rem}nav a.active:after{display:none}
+}
+@media(max-width:850px){
+ .dial{gap:12px}.weatherLink{display:none}.locality{grid-template-columns:1fr;gap:22px}.spotOptions{grid-template-columns:1fr 1fr}.spotOptions label:last-child{grid-column:1/-1}
+ #stories>*{grid-template-columns:1fr 28px;gap:7px;padding:15px 0}
+ #stories span,#stories strong,#stories small{grid-column:1}#stories i{grid-column:2;grid-row:1/4}
+}
+@media(max-width:650px){
+ .dial{display:grid;grid-template-columns:1fr auto auto;gap:0 10px;padding:2px 0 10px;font-size:12px}
+ #headline{grid-area:2/1/3/4}#headline>*{height:2.9em;line-height:1.45;display:-webkit-box;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ .tickControls button{width:32px}.tuner select{max-width:115px}
+ #channels button{padding:10px;font-size:.8rem}
+ .scenic{padding:24px 18px;min-height:276px;background-position:61% center}.scenic #spotName{max-width:100%}
+ .spotClock{gap:3px 12px}.spotOptions{grid-template-columns:100%;gap:8px;padding:14px 16px 21px}
+ .measures{grid-template-columns:1fr 1fr;gap:19px 10px;padding:19px 16px}
+ .measures div{align-content:start}.measures span,.measures small{font-size:.77rem}
+}
+
+.agendaLink{color:#ffd69d}#news #eventKind{width:100%;height:46px}@media(max-width:850px){.agendaLink{display:none}}
+.alertLink,#channels button[value=Warnungen]:not([aria-pressed=true]){color:#ffb285}
+#coastAlerts,#warnBoard{margin:18px 0;padding:19px;border:1px solid #ee9d5a5e;border-radius:13px;background:#1a1410;color:#ffce9a;font-size:.92rem;line-height:1.55}
+#coastAlerts a,#coastAlerts button,#warnBoard a{color:#ffcb90;font-size:.9rem;display:inline-block;margin:6px 16px 6px 0;font-weight:650}
+#coastAlerts small{display:block;color:#cebfad}
+#coastAlerts p,#warnBoard p,#natureGuide p{font-size:.89rem;line-height:1.55;margin:6px 0 10px;color:#c5c7c9}
+.warnFields{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}
+.warnFields label{flex:1 1 270px;line-height:2;font-size:.85rem;min-width:0}
+#news .warnFields select{width:100%;height:46px}
+#natureGuide{padding:24px 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#natureGuide>*:not(div){grid-column:1/-1}
+#natureGuide h3{margin:0}
+#natureGuide>div,#natureGuide details>div{border:1px solid #ffffff1f;border-radius:12px;padding:20px;background:#0f1516}
+#natureGuide small,#natureGuide strong{display:block}
+#natureGuide small,#natureGuide a{font-size:.82rem;color:#82ded4}
+#natureGuide strong{margin-top:7px;line-height:1.4}
+#natureGuide details>div{margin:8px 0}
+@media(max-width:980px){.alertLink{display:none}}@media(max-width:680px){#natureGuide{grid-template-columns:100%}}
+
+footer .wrap{flex-wrap:wrap;row-gap:14px}.dial{gap:clamp(7px,1.15vw,19px)}@media(max-width:650px){.dial{gap:0 10px}}

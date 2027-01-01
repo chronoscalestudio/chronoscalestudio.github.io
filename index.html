@@ -6,14 +6,14 @@
 <meta name="description" content="Die freie Digital Audio Workstation für Linux entdecken. Mit einer Audio-Engine in Rust, Pianoroll, Saitenwerk, kurzen Videotutorials und Downloads.">
 <meta name="theme-color" content="#070707"><link rel="icon" href="./assets/rose.png">
 <link rel="preload" href="./assets/inter.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./radio.css"><script type="module" src="./app.js"></script>
 </head>
 <body>
 <a class="skip" href="#studio">Zum Inhalt</a>
 <header><div class="wrap topbar">
 <a class="brand" href="#studio" aria-label="ChronoScaleStudio Startseite"><span class="emblem" aria-hidden="true"></span><span>ChronoScale<span class="gold">Studio</span></span></a>
 <nav id="menu" aria-label="Hauptnavigation">
-<a class="active" href="#studio">Übersicht</a><a href="#funktionen">Funktionen</a><a href="#tutorials">Tutorials</a><a href="#community">Community</a>
+<a class="active" href="#studio">Übersicht</a><a href="#funktionen">Funktionen</a><a href="#tutorials">Tutorials</a><a href="#news">News & Surf</a><a href="#community">Community</a>
 </nav>
 <div class="end"><a class="git" href="https://github.com/annoonna/Chrono-Scale-Studio" aria-label="GitHub-Projekt" title="GitHub-Projekt" data-icon="github"></a>
 <a class="button primary small" href="#downloads"><i data-icon="download"></i>Downloads</a>
@@ -21,6 +21,7 @@
 </div></header>
 <main>
 <section id="studio" class="hero">
+<div class="ticker"><div class="wrap dial"><div class="tuner"><b></b><select id="tuner" aria-label="Ticker-Kanal"><option>Studio</option></select></div><div id="headline"></div><div class="tickControls"><button aria-label="Vorige Meldung" id="backStory">‹</button><button id="pauseStories" aria-label="Ticker pausieren" data-icon="pause"></button><button id="nextStory" aria-label="Nächste Meldung">›</button></div><a class="agendaLink" href="#festivals">Festivals</a><a class="alertLink" href="#warnungen">Warnungen</a><a href="#surf" class="weatherLink">Wind & Wellen</a><time id="wallClock" title="Deine Ortszeit"></time></div></div>
 <div class="wrap stage">
 <div class="portrait"><img src="./assets/freya.webp" alt="Freya spielt auf ihrer goldenen Harfe über einer glühenden roten Rose." fetchpriority="high" width="1300" height="1200"><canvas width="760" height="715" aria-hidden="true" id="blossom"></canvas></div>
 <canvas id="embers" aria-hidden="true"></canvas>
@@ -80,6 +81,51 @@
 <ol><li>Lade das gewünschte Paket herunter und entpacke es in einen neuen Ordner.</li><li>Öffne dort ein Terminal. Lies die README und installiere die benötigten Systempakete.</li><li>Starte das Programm mit <code>./start_daw.sh</code>. Für das neue Rust-Fenster verwende <code>./start_daw.sh --rahmen</code>.</li></ol>
 <a class="textAction" href="https://github.com/annoonna/Chrono-Scale-Studio#readme">Installationsanleitung auf GitHub</a></details>
 </div></section>
+<section id="news" class="block">
+<div class="wrap">
+<div class="kicker">ChronoScaleStudio · Ticker</div>
+<div class="titleRow"><h2>Nachrichten</h2><a href="#surf" class="textAction">Surfspots & Wetter ↓</a></div>
+<div id="channels" role="group" aria-label="Nachrichtenkanal"></div>
+<div class="tuning"><select id="subtopic" aria-label="Unterthema"></select><span id="asof" role="status"></span><button class="textAction" id="reloadNews" hidden>Aktualisieren</button></div>
+<div id="warnBoard" hidden>
+<strong>Warnungen und Ereignisse</strong>
+<p>Deutschland und Hawaiʻi direkt vom Wetterdienst. Beim Öffnen fragt der Browser DWD und NWS ohne Standortdaten ab. Weltweit zeigt GDACS Ereignisse der letzten 24 Stunden aus der gespeicherten Ausgabe. Farben bei GDACS beschreiben mögliche Auswirkungen. Das sind keine örtlichen Entwarnungen.</p>
+<div class="warnFields"><label>Bereich<select id="warnKind"><option value="Alle">Alle Bereiche</option><option value="Wind">Wind, Sturm & Orkan · DE / HI</option><option value="DWD">Deutschland · DWD</option><option value="NWS">Hawaiʻi · NWS</option><option value="Welt">Welt · GDACS</option></select></label><label>Gebiet oder Ereignis<input id="warnArea" type="search" maxlength="80" placeholder="z. B. Leipzig oder High Surf"></label></div>
+<p id="warnStatus" role="status"></p><p>Unvollständige Auswahl. Kein Treffer bedeutet keine Entwarnung. Prüfe örtliche Warnungen, Flaggen und Anweisungen. <a href="https://warnung.bund.de/" rel="noreferrer">Bundeswarnportal ↗</a></p></div>
+<div id="agenda" hidden><label>Suche<input type="search" id="eventQuery" placeholder="Ort, Land, Act oder Festival"></label><label>Art<select id="eventKind"><option value="">Alle Events</option></select></label><label>Ab Datum<input type="date" id="eventFrom"></label><button class="textAction" id="clearQuery">Zurücksetzen</button><small>Start in Ortszeit laut Quelle. Community-Termine sind ungeprüft. Bitte prüfe Einlass, Datum und Line-up direkt beim Veranstalter.</small></div><div id="stories"></div>
+<button class="textAction" id="moreNews" hidden>Mehr anzeigen ↓</button>
+<div id="sources"></div>
+</div></section>
+<section id="surf" class="block"><div class="wrap">
+<div class="kicker">Surfspots weltweit</div><div class="titleRow"><h2>Wind & Wellen</h2><a href="#news" class="textAction" id="surfNews">Surf-News ↑</a></div>
+<div class="coast">
+ <div class="scenic">
+  <div id="spotRegion"></div><h3 id="spotName"></h3>
+  <div class="spotClock"><time id="spotTime"></time><span id="spotDate"></span></div>
+  <button id="forecast" class="button small">Wetter & Wellen laden</button>
+ </div>
+ <div class="spotOptions">
+  <label>Region<select id="region"></select></label>
+  <label>Surfspot<select id="station"></select></label>
+  <label>Spot finden<input id="spotFilter" type="search" placeholder="z. B. Jaws oder Bali" maxlength="60"></label>
+ </div>
+ <div id="spotMatches" class="matches"></div>
+ <div class="measures" id="measures"></div>
+ <div class="forecastStatus" role="status" id="forecastStatus"></div>
+</div>
+<div id="coastAlerts" hidden></div><div id="natureGuide" hidden></div><div class="locality">
+ <div><h3>Wetter bei dir</h3><p>Wähle einen Ort oder frage deine Position einmal über den Browser ab. Suchtext und gerundete Koordinaten gehen an Open-Meteo.</p></div>
+ <div><form id="townForm"><input required type="search" minlength="2" maxlength="80" id="town" aria-label="Ort oder Postleitzahl" placeholder="Ort oder Postleitzahl"><button type="submit" class="button outline small">Suchen</button></form>
+ <div class="geoButtons"><button id="here" class="textAction">◎ Hier bin ich</button><button id="forget" hidden>Ort löschen</button></div>
+ <div id="geoStatus" role="status"></div><div id="townMatches" class="matches"></div></div>
+</div>
+<div class="forecastInfo">Modellwerte von <a href="https://open-meteo.com/" rel="noreferrer">Open-Meteo</a>. Die signifikante Wellenhöhe auf See kann deutlich von der Brandung am Strand abweichen. Beachte örtliche Warnungen. <a href="https://www.weather.gov/hfo/SRF" rel="noreferrer">Hawaiʻi · NOAA ↗</a>
+<details><summary>Daten, Standort und weitere Surfspots</summary>
+<p>Die Spotliste ist eine Auswahl mit ungefähren Küstenpositionen. Für mehr Orte gibt es die <a href="https://www.surfline.com/surf-reports-forecasts-cams-map" rel="noreferrer">Weltkarte bei Surfline</a>. Die Meereswerte stammen von einer Modellzelle vor der Küste. Die Richtungen geben die Herkunft von Wind und Wellen an. Das Bild dient als Illustration.</p>
+<p>Die Ortssuche sendet den Suchtext an Open-Meteo. Erst „Hier bin ich“ fragt den Browser nach deinem Standort. Für das Wetter gehen auf zwei Nachkommastellen gerundete Koordinaten an Open-Meteo. Die Seite speichert sie nur im Arbeitsspeicher. „Ort löschen“ beendet die Abfragen. Für Orte an Land kannst du den nächsten Spot der Liste aufrufen.</p>
+<p>Wetter und Meer von <a href="https://open-meteo.com/" rel="noreferrer">Open-Meteo</a>, Ortssuche mit <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Gerundete Werte, deutsche Bezeichnungen und Ortszeiten.</p>
+</details></div>
+</div></section>
 <section class="block" id="community"><div class="wrap community">
 <div><div class="kicker">Community</div><h2>Mach mit.</h2><p>Du hast eine Idee oder bist auf einen Fehler gestoßen? Beschreibe uns auf GitHub, was du gemacht hast und welche Version du nutzt.</p>
 <div class="actions"><a class="button outline" href="https://github.com/annoonna/Chrono-Scale-Studio/issues"><i data-icon="github"></i>Idee oder Fehler melden</a></div></div>
@@ -93,7 +139,7 @@
 <footer><div class="wrap">
 <a class="brand" href="#studio"><span class="emblem" aria-hidden="true"></span><span>ChronoScale<span class="gold">Studio</span></span></a>
 <a href="https://github.com/annoonna/Chrono-Scale-Studio">GitHub</a>
-<a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a>
+<a href="#festivals">Festivals</a><a href="#warnungen">Warnungen</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a>
 <button id="admin" hidden><i data-icon="upload"></i>Redaktion</button>
 </div></footer>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="modalBar"><h3 id="modalHeading"></h3><button data-icon="x" id="dismiss" aria-label="Schließen"></button></div><div id="content"></div></dialog>

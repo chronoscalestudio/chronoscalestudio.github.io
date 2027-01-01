@@ -1,0 +1,68 @@
+[
+  {
+    "channel": "Festivals",
+    "source": "Veranstalter",
+    "topic": "Festivalkalender",
+    "date": "2027-03-26",
+    "end": "2027-03-28",
+    "title": "Ultra Music Festival",
+    "place": "Miami, USA",
+    "acts": "Adam Beyer, Afrojack, Armin van Buuren",
+    "url": "https://ultramusicfestival.com/lineup"
+  },
+  {
+    "channel": "Festivals",
+    "source": "Veranstalter",
+    "topic": "Festivalkalender",
+    "date": "2027-06-04",
+    "end": "2027-06-06",
+    "title": "Rock am Ring",
+    "place": "Nürburgring, Deutschland",
+    "acts": "Die Toten Hosen, Bring Me The Horizon, Pendulum",
+    "url": "https://www.rock-am-ring.com/line-up"
+  },
+  {
+    "channel": "Festivals",
+    "source": "Veranstalter",
+    "topic": "Festivalkalender",
+    "date": "2027-06-04",
+    "end": "2027-06-06",
+    "title": "Rock im Park",
+    "place": "Nürnberg, Deutschland",
+    "acts": "Pendulum, Jinjer, Killswitch Engage",
+    "url": "https://www.rock-im-park.com/news/21-oct-26-zweite-line-up-welle-fuer-2027"
+  },
+  {
+    "channel": "Festivals",
+    "source": "Veranstalter",
+    "topic": "Festivalkalender",
+    "date": "2027-06-17",
+    "end": "2027-06-19",
+    "title": "Sónar",
+    "place": "Barcelona, Spanien",
+    "acts": "Aurora Halal live, Romy DJ-Set",
+    "url": "https://sonar.es/en"
+  },
+  {
+    "channel": "Festivals",
+    "source": "Veranstalter",
+    "topic": "Festivalkalender",
+    "date": "2027-07-07",
+    "end": "2027-07-11",
+    "title": "Airbeat One",
+    "place": "Neustadt-Glewe, Deutschland",
+    "acts": "Angerfist, Da Tweekaz, Brennan Heart",
+    "url": "https://airbeat-one.de/line-up/"
+  },
+  {
+    "channel": "Festivals",
+    "source": "Veranstalter",
+    "topic": "Festivalkalender",
+    "date": "2027-07-18",
+    "end": "2027-07-25",
+    "title": "Boom Festival",
+    "place": "Idanha-a-Nova, Portugal",
+    "acts": "",
+    "url": "https://www.boomfestival.org/"
+  }
+]

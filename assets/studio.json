@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Neu im Studio · So nimmst du dein Mikrofon auf",
+    "target": "mikrofon"
+  },
+  {
+    "title": "Aufnahme · Firefox oder den gesamten Systemton mitschneiden",
+    "target": "appaufnahme"
+  },
+  {
+    "title": "FLUX im alten Fenster · Vom Demo-Patch zum ersten Ton",
+    "target": "fluxstart"
+  },
+  {
+    "title": "Zwischenstand 29 · Strg+J verbindet ausgewählte Stücke, ohne Auswahl alle. Der Klang bleibt gleich.",
+    "target": "stuecke"
+  },
+  {
+    "title": "Audio-Editor · Zieh am lila Rand über den Bildschirm hinaus, um den Clip zu verlängern.",
+    "target": "stuecke"
+  },
+  {
+    "title": "Clip-Launcher · Die Wellenform in der Zelle zeigt jetzt jeden Schlag an seinem Platz.",
+    "target": "stuecke"
+  },
+  {
+    "title": "Zwischenstand 29 · Start, Stopp und Folgeaktionen laufen samplegenau. Der Loop bleibt separat einstellbar.",
+    "target": "stuecke"
+  },
+  {
+    "title": "Audio-Editor · „Spektral dehnen“ und „Reset Quantize“ funktionieren wieder.",
+    "target": "tutorials"
+  },
+  {
+    "title": "FLUX bleibt stumm? So verbindest du den Stereoausgang.",
+    "target": "fluxkabel"
+  }
+]

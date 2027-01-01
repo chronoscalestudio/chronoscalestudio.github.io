@@ -1,5 +1,225 @@
 [
   {
+    "id": "mikrofon",
+    "title": "Das Mikrofon aufnehmen",
+    "category": "Aufnahme",
+    "track": "freya",
+    "steps": [
+      [
+        "Spurliste",
+        "Rechtsklick in die Spurliste.",
+        "Wähle „Audiospur hinzufügen“."
+      ],
+      [
+        "Eingang",
+        "Öffne „Stereo 1“ an der Audiospur.",
+        "Wähle den Eingang deines Mikrofons. Die Namen hängen von deiner Soundkarte ab."
+      ],
+      [
+        "Aufnahme vorbereiten",
+        "Schalte die Spur mit „R“ scharf.",
+        "Das R gilt für diese Spur. Die Aufnahme startest du oben im Transport."
+      ],
+      [
+        "Ton aufnehmen",
+        "Klick auf den roten Kreis und sprich.",
+        "Bleibt die Welle flach und wird der Rand gelb? Prüfe den Eingang."
+      ],
+      [
+        "Stopp und Kontrolle",
+        "Klick erneut auf den Kreis.",
+        "Öffne den fertigen Clip mit einem Doppelklick im Audio-Editor."
+      ]
+    ],
+    "poster": "mikrofon.webp",
+    "duration": 30,
+    "starts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "spoken": true,
+    "notes": "Klick mit rechts in die Spurliste und wähle Audiospur hinzufügen. Klapp Stereo eins auf. Wähle den Eingang, an dem dein Mikrofon hängt. Klick auf das R an deiner Spur. Jetzt ist sie bereit. Drück oben den roten Kreis und sprich ein paar Worte. Der rote Clip wächst. Drück den Kreis noch einmal. Ein Doppelklick auf den Clip öffnet den Audio-Editor."
+  },
+  {
+    "id": "appaufnahme",
+    "title": "Firefox und Systemton aufnehmen",
+    "category": "Aufnahme",
+    "track": "glut",
+    "steps": [
+      [
+        "Tonquelle",
+        "Starte die Wiedergabe in Firefox.",
+        "Alle hörbaren Tabs dieser App landen gemeinsam auf der Spur."
+      ],
+      [
+        "Nur eine App",
+        "Öffne „Stereo 1“ an der Audiospur.",
+        "Wähle „Applications“ und dann „Firefox“. Die App muss Ton abspielen."
+      ],
+      [
+        "Pegel prüfen",
+        "Klick auf „R“ und beobachte den Pegel.",
+        "Bewegt sich der Balken? Die Spur empfängt Ton, die Aufnahme startet erst gleich."
+      ],
+      [
+        "Aufnehmen",
+        "Klick auf den roten Kreis, dann noch einmal.",
+        "Der erste Klick startet die Aufnahme. Der zweite beendet den Clip."
+      ],
+      [
+        "Alternative",
+        "Alles aufnehmen? Lass „I“ ausgeschaltet.",
+        "Wähle unter „System / Monitore“ den Ausgang. Mithören kann hier rückkoppeln."
+      ]
+    ],
+    "poster": "appaufnahme.webp",
+    "duration": 30,
+    "starts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "spoken": true,
+    "notes": "Starte den Ton in Firefox. Lass nur den Tab spielen, den du aufnehmen willst. Klick an der Audiospur auf Stereo eins. Wähle unter Applications Firefox aus. Drück das R an der Spur. Bewegt sich der Pegel, kommt dein Ton an. Mit dem roten Kreis startest du die Aufnahme. Ein zweiter Klick beendet sie. Für den ganzen Systemton wähle System und Monitore. Lass dabei das Mithören aus."
+  },
+  {
+    "id": "fluxstart",
+    "title": "FLUX öffnen und vorhören",
+    "category": "FLUX",
+    "track": "nacht",
+    "steps": [
+      [
+        "Im Rust-Fenster",
+        "Wähle eine freie Instrumentenspur.",
+        "Klick im Menü „Rahmen“ auf „Altes Fenster nach vorn“."
+      ],
+      [
+        "Im alten Editor",
+        "Öffne den Reiter „FLUX“.",
+        "Sichere einen eigenen Patch vorher mit „Vault Save“. Die Demo ersetzt ihn."
+      ],
+      [
+        "Erster Patch",
+        "Klick auf „Demo-Patch“.",
+        "Bragi erzeugt einen Sinuston mit 440 Hz. Folge dem türkisfarbenen Kabel."
+      ],
+      [
+        "Signalweg",
+        "Verfolge den Klang bis zum Ausgang.",
+        "Forseti filtert den Ton. Das Signal geht an L In und R In von Heimdall."
+      ],
+      [
+        "Vorschau",
+        "Starte „Test Play“ für zwei Sekunden.",
+        "„Test-Speise“ zeigt nur die Bewegung. Mit „Stop“ beendest du die Vorschau."
+      ]
+    ],
+    "poster": "fluxstart.webp",
+    "duration": 30,
+    "starts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "spoken": true,
+    "notes": "Wähle eine freie Instrumentenspur. Öffne im Menü Rahmen den Punkt Altes Fenster nach vorn. Klick im alten Editor auf Flux. Sichere eigene Patches zuerst mit Vault Save. Lade den Demo-Patch. Links erzeugt ein Oszillator einen Sinuston. Folge dem Kabel durch den Filter bis zu den beiden Eingängen am Ausgang. Klick auf Test Play. Du hörst eine kurze Vorschau. Die Test-Speise allein bleibt stumm."
+  },
+  {
+    "id": "fluxkabel",
+    "title": "FLUX bleibt stumm? Den Ausgang verbinden",
+    "category": "FLUX",
+    "track": "nacht",
+    "steps": [
+      [
+        "Im alten Fenster · FLUX",
+        "Die Steuerleitungen sind aktiv. Wo ist der Ton?",
+        "Im Beispiel steuern die gelben Kabel Tonhöhe und Pegel. Der Audioausgang fehlt."
+      ],
+      [
+        "Fehlersuche",
+        "Prüfe „Audio Out“ am FormantOsc.",
+        "Klick auf „Diagnose“. Prüfe, ob ein MasterOut vorhanden und verbunden ist."
+      ],
+      [
+        "Ausgang ergänzen",
+        "Suche links nach „MasterOut“.",
+        "Fehlt der Ausgang, füge Heimdall per Doppelklick hinzu. Ein MasterOut genügt."
+      ],
+      [
+        "Verkabeln",
+        "Zieh zwei Kabel von „Audio Out“.",
+        "Verbinde denselben Ausgang mit „L In“ und „R In“ am MasterOut."
+      ],
+      [
+        "Kontrolle",
+        "Spiele eine MIDI-Note und prüfe den Pegel.",
+        "Teste den Patch mit „Test Play“. Bleibt er stumm, prüfe auch Gate und Gain."
+      ]
+    ],
+    "poster": "fluxkabel.webp",
+    "duration": 30,
+    "starts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "spoken": true,
+    "notes": "Hier bewegen sich die Kabel, aber du hörst nichts. Schau auf den Ausgang rechts. Am Oszillator ist Audio Out noch frei. Klick oben auf Diagnose. Such links nach Master Out. Fehlt das Modul, füge es per Doppelklick hinzu. Zieh von Audio Out zwei Kabel. Eins zum Eingang L und eins zum Eingang R. Spiel eine Note und prüfe den Pegel. Mit Test Play kannst du den Patch vorhören."
+  },
+  {
+    "id": "stuecke",
+    "title": "Stücke zusammenfassen und Ränder ziehen",
+    "category": "Audio-Editor",
+    "track": "glut",
+    "steps": [
+      [
+        "Zwischenstand 29",
+        "Wähle zwei Stücke im Audio-Editor.",
+        "Nimm das zweite mit Strg + Klick dazu. Wähle Stücke statt Tonhöhen-Noten."
+      ],
+      [
+        "Zusammenfassen",
+        "Drück Strg + J. Der Klang bleibt gleich.",
+        "Ohne Auswahl fasst du alle Stücke zusammen. Strg + Z macht es rückgängig."
+      ],
+      [
+        "Zuschneiden",
+        "Warte am lila Rand auf den Doppelpfeil.",
+        "Zieh den Rand. Die Aufnahme bleibt dabei an ihrem Platz."
+      ],
+      [
+        "Über den Rand",
+        "Zieh über den Bildrand hinaus.",
+        "Die Ansicht rollt mit und der Clip wächst. In der Zelle siehst du jeden Schlag."
+      ],
+      [
+        "Clip-Launcher",
+        "Verschiebe die Fähnchen im Inspektor.",
+        "Grün setzt den Start, Rot den Stopp. Der Loop behält seine eigenen Grenzen."
+      ]
+    ],
+    "poster": "stuecke.webp",
+    "duration": 30,
+    "starts": [
+      0,
+      6,
+      12,
+      18,
+      24
+    ],
+    "spoken": true,
+    "notes": "Wähle im Audio-Editor zwei Stücke aus. Mit Steuerung und Klick nimmst du das zweite dazu. Steuerung und J macht daraus ein Stück. Ohne Auswahl fasst du alle zusammen. Sobald der Doppelpfeil erscheint, zieh am violetten Rand. Der Ton bleibt an seinem Platz. Zieh weiter über den Bildrand. Der Clip wächst mit. Auch die Zelle zeigt jeden Schlag. Im Inspektor setzt du Start und Stopp getrennt vom Loop. Zieh an den farbigen Markierungen."
+  },
+  {
     "id": "welle",
     "title": "Die Welle im Clip verschieben",
     "category": "Audio-Editor",

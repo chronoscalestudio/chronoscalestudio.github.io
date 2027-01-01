@@ -12,7 +12,7 @@ const mb=n=>(n/1048576).toLocaleString('de-DE',{maximumFractionDigits:1})+' MiB'
 const toDate=s=>new Date(s).toLocaleDateString('de-DE',{timeZone:'Europe/Berlin'});
 const trackNames={freya:'Freyas Erwachen',glut:'Glutstrom',nacht:'Nachthimmel'};
 const posters={noten:'pianoroll_ueberblick.png',tonart:'tonhoehen_ueberblick.png',schnitt:'audio_ueberblick.png'};
-const topics=['Alle','Audio-Editor','Münder','Instrumente','Clip-Launcher','Pianoroll'];
+const topics=['Alle','Audio-Editor','Münder','Instrumente','Clip-Launcher','Pianoroll','Aufnahme','FLUX','Eigene'];
 let topic='Alle';
 const stamp=secs=>Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
 const normalizeLesson=v=>v.toLowerCase().replace(/seitenwerk/g,'saitenwerk').replace(/ü|ue/g,'u').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
@@ -23,7 +23,7 @@ function renderLessons(){
  const q=$('#find').value.trim().split(/\s+/).map(normalizeLesson);
  const filtered=allLessons().filter(l=>{
   const hay=normalizeLesson(topicsOf(l));
-  return (topic==='Alle'||(l.category||'').includes(topic)||(topic==='Clip-Launcher'&&l.id==='launcher')||(topic==='Pianoroll'&&l.id==='tonart'))&&q.every(word=>hay.includes(word));
+  return (topic==='Alle'||(l.category||'').includes(topic)||(topic==='Clip-Launcher'&&['launcher','stuecke'].includes(l.id))||(topic==='Pianoroll'&&l.id==='tonart'))&&q.every(word=>word==='mund'?topicsOf(l).split(/[^A-Za-zÄÖÜäöü]+/).some(s=>normalizeLesson(s).includes(word)):hay.includes(word));
  });
  $('#videos').innerHTML=filtered.map((l,i)=>'<button class="lesson" data-video="'+i+'"><div class="thumb"><img loading="lazy" alt="" src="./assets/'+esc(l.poster||posters[l.id]||'klang.webp')+'"><i>'+icon('play')+'</i><small>'+(l.steps?stamp(l.duration||15):esc(l.name.split('.').pop().toUpperCase()))+'</small></div><small>'+esc(l.category||'Studio')+(l.spoken?' · Vertont':'')+'</small><strong>'+esc(l.title)+'</strong></button>').join('');
  all('[data-video]').forEach(b=>b.onclick=()=>watch(filtered[b.dataset.video]));
@@ -35,13 +35,14 @@ function renderLessons(){
 function watch(l){
  if(!l){location.hash='tutorials';return}
  $('#sound').pause();
- const path=l.steps?'./assets/'+l.id+'.mp4':apiFile(l);
- const captions=l.steps?'<track label="Deutsch" srclang="de" kind="captions" src="./assets/'+l.id+'.vtt">':'';
+ const path=l.steps?'./assets/'+l.id+'.mp4':l.folder?'./assets/'+l.id+'.'+l.ext:apiFile(l);
+ const captions=l.steps||l.captions?'<track label="Deutsch" srclang="de" kind="captions" src="./assets/'+l.id+'.vtt">':'';
  let html='<video controls playsinline preload="metadata" src="'+path+'">'+captions+'</video>';
+ if(l.id==='stuecke')html+='<p class="voiceNote">Achte auf die Auswahl. Sind in „Tonhöhen“ Noten markiert, verbindet Strg + J diese Noten. Für diese Übung wählst du Audiostücke.</p>';
  if(l.spoken)html+='<p class="voiceNote">Animierte Anleitung mit deutscher KI-Stimme. Du hörst „'+esc(trackNames[l.track])+'“ als Begleitmusik.</p>';
  if(l.steps)html+='<ol class="chapters">'+l.steps.map(([action,t,b],i)=>'<li><button class="gold" data-step="'+i+'">'+stamp(chapter(l,i))+' · '+esc(action)+'</button> · '+esc(t)+' '+esc(b)+'</li>').join('')+'</ol>';
  else html+='<p>'+esc(l.notes)+'</p>';
- html+='<div class="btnrow">'+textLink(path+(l.steps?'':'?download=1'),'Video speichern')+(l.steps?textLink('./assets/'+l.id+'.vtt','Untertitel')+textLink('./assets/'+l.track+'.mid','MIDI zur Musik','file'):'')+'</div>';
+ html+='<div class="btnrow">'+textLink(path+(l.steps||l.folder?'':'?download=1'),'Video speichern')+(l.steps?textLink('./assets/'+l.id+'.vtt','Untertitel')+textLink('./assets/'+l.track+'.mid','MIDI zur Musik','file'):l.captions?textLink('./assets/'+l.id+'.vtt','Untertitel'):'')+'</div>';
  openDialog(l.title,html);
  const video=$('#content video'),marks=all('[data-step]');
  const play=()=>video.play().catch(()=>{});
@@ -108,6 +109,7 @@ function legal(){
  if(!['impressum','datenschutz'].includes(k))return;
  let text=state.legal[k]||defaultLegal[k];
  if(k==='datenschutz'&&state.local&&!state.legal[k])text=text.split('\n\n')[0]+'\n\nDie lokale Redaktion speichert Inhalte auf diesem Rechner. Zur Veröffentlichung sind die Angaben nach Prüfung des gewählten Hostings zu vervollständigen.';
+ if(k==='datenschutz'&&!state.legal[k])text+='\n\nDer Warnticker ruft regionale Daten bei www.dwd.de und api.weather.gov ab. Bei der separaten Spotwarnung auf Hawaiʻi erhält der US-Wetterdienst ausschließlich die gewählte feste Spotposition, keine GPS-Position. Für externe Nachrichten prüft die Organisationsseite bei Themenwahl den Stand bei raw.githubusercontent.com. Die Links führen zu den jeweiligen Medien. Bei der Ortssuche erhält Open-Meteo den Suchtext. Für Wetter und Seegang werden die Koordinaten auf zwei Dezimalstellen gerundet und nach Auswahl an Open-Meteo übermittelt. Nur „Hier bin ich“ fragt den Standort beim Browser an. Die Website speichert deine Position nicht dauerhaft. Bei geöffnetem Wetterbereich werden die Werte etwa alle 15 Minuten abgefragt. Die Anbieter erhalten bei Abrufen auch die IP-Adresse.';
  openDialog(k==='impressum'?'Impressum':'Datenschutz','<p>'+esc(text)+'</p>'+(k==='impressum'?'<h4>Projekt und Lizenzen</h4><p><a href="'+project+'">annoonna auf GitHub</a> · DAW unter GPL v3 oder später. Schrift Inter unter <a href="./assets/OFL-Inter.txt">SIL OFL 1.1</a>. Die Tutorials verwenden Projektbilder, bereitgestellte Bildschirmaufnahmen und schematische Animationen. Die acht vertonten Anleitungen nutzen eine KI-Stimme. Die Webfassung der Rose beruht auf dem Rust-Modul chronoscale_rose. <a href="./rose.js" download>Quelltext der Rose</a> · <a href="./assets/GPL-3.txt">GPL v3 oder später</a>.</p>':''));
 }
 addEventListener('hashchange',()=>{if(!['#impressum','#datenschutz'].includes(location.hash)&&$('#modal').open)$('#modal').close();else legal()});
@@ -121,11 +123,16 @@ async function data(){
  $('#admin').hidden=!state.admin;renderCatalog();renderLessons();
 }
 renderCatalog();data().then(legal);
-fetch('./assets/lektionen.json').then(r=>r.json()).then(list=>{lessons=list;renderLessons()}).catch(()=>{$('#videos').textContent='Videos konnten nicht geladen werden. Bitte lade die Seite erneut.'});
+Promise.all(['lektionen','zusatz'].map(name=>fetch('./assets/'+name+'.json').then(r=>r.json()).catch(e=>{if(name==='lektionen')throw e;return []}))).then(list=>{lessons=list.flat();renderLessons()}).catch(()=>{$('#videos').textContent='Videos konnten nicht geladen werden. Bitte lade die Seite erneut.'});
 const landingHash=location.hash;
-if(['#downloads','#community'].includes(landingHash)){
- const adjust=()=>{if(location.hash===landingHash)document.getElementById(landingHash.slice(1)).scrollIntoView({behavior:'instant'})};
+if(['#downloads','#community','#news','#surf','#festivals','#warnungen','#natur'].includes(landingHash)){
+ const adjust=()=>{if(location.hash===landingHash)document.getElementById(['#festivals','#warnungen','#natur'].includes(landingHash)?'news':landingHash.slice(1)).scrollIntoView({behavior:'instant'})};
  addEventListener('load',adjust,{once:true});
  const alignment=new MutationObserver(adjust);alignment.observe($('#videos'),{childList:true});
  setTimeout(()=>alignment.disconnect(),2500);
 }
+
+import {radio} from './radio.js';
+import {surf} from './surf.js';
+radio(id=>watch(lessons.find(l=>l.id===id)));
+surf();

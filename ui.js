@@ -30,7 +30,7 @@ function active(){
  let id='studio';
  for(const section of all('main>section'))if(section.getBoundingClientRect().top<=Math.min(260,innerHeight*.43))id=section.id;
  if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)id='community';
- for(const a of all('nav a')){const on=a.hash==='#'+id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+ if(id==='surf')id='news';for(const a of all('nav a')){const on=a.hash==='#'+id;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
 }
 addEventListener('scroll',active,{passive:true});active();
 const modal=$('#modal');
