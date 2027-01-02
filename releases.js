@@ -25,3 +25,53 @@ export function rootItems(files){
  }
  return out.sort((a,b)=>b.name.localeCompare(a.name,'de',{numeric:true}))
 }
+
+// Nur ein gleichnamiger Text aus dem DAW-Hauptverzeichnis gehört zum Download.
+// URLs aus der Dateiliste oder aus dem Notiztext werden nie als Quelle benutzt.
+const noteLimit=16*1024;
+const example35='ChronoScaleStudio_v0_0_23_102_ZWISCHENSTAND_35.txt';
+export function noteSources(items,files){
+ const entries=new Map(files.map(f=>[f.name,f]));
+ return items.flatMap(item=>{
+  if(!/^ChronoScaleStudio_v\d+(?:_\d+){3}_(TEAM_READY|ZWISCHENSTAND_\d+)\.zip$/.test(item.name))return [];
+  const name=item.name.slice(0,-4)+'.txt', entry=entries.get(name);
+  if(entry){
+   if(entry.type!=='file'||!(entry.size>0&&entry.size<=noteLimit)||!/^[a-f0-9]{40,64}$/.test(entry.sha))return [];
+   return [{item,url:'https://raw.githubusercontent.com/annoonna/Chrono-Scale-Studio/main/'+name+'?v='+entry.sha}];
+  }
+  if(name===example35&&(!item.notes?.trim()||item.href?.startsWith(project+'/raw/'))){
+    return [{item,url:'./assets/'+name}];
+  }
+  return [];
+ });
+}
+export async function fetchNote(url,get=fetch){
+ try{
+  const res=await get(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)});
+  if(!res.ok||Number(res.headers.get('content-length'))>noteLimit)return '';
+  const bytes=await res.arrayBuffer();
+  if(bytes.byteLength>noteLimit)return '';
+  const value=new TextDecoder('utf-8',{fatal:true}).decode(bytes).replace(/\r\n?/g,'\n').trim();
+  return /[\0-\x08\x0B-\x1F]/.test(value)?'':value;
+ }catch{return ''}
+}
+// Erst den ganzen Text maskieren. Nur Überschrift, Aufzählung und Fettung zulassen.
+export function noteHTML(value,escape,expanded=false){
+ const lines=escape(value).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').split('\n');
+ const date=lines.length>1&&/^\d{2}\.\d{2}\.\d{4}$/.test(lines[0])?' · '+lines.shift():'';
+ const title=lines.shift();
+ let list=false,body='';
+ for(const line of lines.map(s=>s.trim()).filter(Boolean)){
+  if(/^[-•] /.test(line)){
+   if(!list)body+='<ul>';
+   list=true; body+='<li>'+line.slice(2)+'</li>';
+  }else{
+   if(list)body+='</ul>';
+   list=false;body+='<p>'+line+'</p>';
+  }
+ }
+ if(list)body+='</ul>';
+ const heading='<span><span class="meta">Entwicklungsnotiz'+date+'</span>'+title+'</span>';
+ return body?'<details class="changes"'+(expanded?' open':'')+'><summary>'+heading+'</summary>'+body+'</details>':
+  '<div class="changes">'+heading+'</div>';
+}

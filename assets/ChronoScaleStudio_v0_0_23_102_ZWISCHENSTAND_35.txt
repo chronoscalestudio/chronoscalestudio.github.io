@@ -1,0 +1,11 @@
+02.01.2027
+Passende Spuren aus dem Browser
+
+Per Doppelklick oder Ziehen kannst du jetzt direkt aus dem Browser eine Spur anlegen.
+
+- **Instrument oder Noten-Effekt** – Ist keine Spur oder nur der Master ausgewählt, legt das Studio eine Instrumentenspur mit dem Namen des Geräts an.
+- **Audiodatei** – Zieh sie auf den Master oder unter die letzte Spur. Der Clip landet auf einer neuen Audiospur mit dem Namen der Datei.
+- **Audio-Effekt** – Gibt es nur den Master, entsteht eine Audiospur. Gibt es schon andere Spuren und du wählst den Master aus, wirkt der Effekt auf die Summe.
+- **Gerät** – Du kannst es jetzt auch unter die letzte Spur ziehen.
+
+**Update** – Alle Änderungen aus Zwischenstand 34 sind enthalten. Führe nach dem Einspielen ./start_daw.sh aus. Das Skript baut das Studio neu. Starte das Programm danach noch einmal. Beim Wechsel von 33 oder früher wird auch der Audiomotor neu gebaut.

@@ -1,10 +1,9 @@
 import {$,all,escape as esc,openDialog,icon,notify} from './ui.js';
 import './music.js';
-import {project,api,githubItems,contentsApi,rootItems} from './releases.js';
+import {project,api,githubItems,contentsApi,rootItems,noteSources,fetchNote,noteHTML} from './releases.js';
 const isPages=true;
 const channelNames={release:'Fertige Pakete',test:'Zwischenstände',media:'Material',tutorial:'Video-Tutorials'};
 let state={items:[],legal:{},admin:false},lessons=[],channel='release',githubLoaded=false;
-const meta26={version:'0.0.23.102',title:'Zwischenstand 26',notes:'Der Clip-Launcher übernimmt Ausdruckskurven und Pedal. Verbessert wurden auch die Spurfarben, der Projektwechsel und die Presets von SwarmSynth.',sha:'60de5baf0720bdd220c60f0b23ad9550de8c3a007bc12894f0610b1ef8eab3f0'};
 const button=(href,label,key='download')=>'<a class="button primary small" href="'+esc(href)+'" download>'+icon(key)+esc(label)+'</a>';
 const textLink=(href,label,key='download')=>'<a class="textAction" href="'+esc(href)+'" download>'+icon(key)+esc(label)+'</a>';
 const apiFile=item=>'/files/'+encodeURIComponent(item.id);
@@ -73,9 +72,9 @@ $('#videos').insertAdjacentHTML('beforebegin','<div class="topicRow" role="group
 all('[data-topic]').forEach(b=>b.onclick=()=>{topic=b.dataset.topic;renderLessons()});
 $('#find').oninput=renderLessons;$('#watch').onclick=()=>watch(lessons.find(l=>l.id==='noten')||lessons[0]);
 function digest(sha){return sha?'<div class="digest">SHA-256 · '+esc(sha)+' <button data-copy="'+esc(sha)+'">Kopieren</button></div>':''}
-function row(x){
+function row(x,index){
  const cat=x.channel==='release'?'TEAM_READY':x.channel==='test'?'Testpaket':x.name.split('.').pop().toUpperCase();
- return '<article class="filebox"><div class="filehead"><div><span class="meta">'+esc(cat)+' · '+(x.date?toDate(x.date):'GitHub')+' · '+mb(x.size)+'</span><h3>'+esc(x.title)+(x.version?' · '+esc(x.version):'')+'</h3><p>'+esc(x.notes)+'</p></div>'+button(x.href||apiFile(x),x.name.split('.').pop().toUpperCase()+' laden')+'</div>'+digest(x.sha)+'</article>';
+ return '<article class="filebox"><div class="filehead"><div><span class="meta">'+esc(cat)+' · '+(x.date?toDate(x.date):'GitHub')+' · '+mb(x.size)+'</span><h3>'+esc(x.title)+(x.version?' · '+esc(x.version):'')+'</h3>'+(x.change||!x.notes?'':'<p class="fallback">'+esc(x.notes)+'</p>')+'</div>'+button(x.href||apiFile(x),x.name.split('.').pop().toUpperCase()+' laden')+'</div><div data-notes="'+index+'">'+(x.change?noteHTML(x.change,esc,index===0):'')+'</div>'+digest(x.sha)+'</article>';
 }
 function renderCatalog(){
  const items=state.items.filter(x=>x.channel===channel);
@@ -84,9 +83,7 @@ function renderCatalog(){
   html+='<article class="filebox"><div class="filehead"><div><span class="meta">TEAM_READY · Linux · GitHub</span><h3>ChronoScaleStudio 0.0.23.098</h3><p>Entwicklungsfassung mit Quellcode, Startskript und Projektunterlagen. Im Projektarchiv auf GitHub verfügbar.</p></div>'+button(project+'/raw/refs/heads/main/ChronoScaleStudio_v0_0_23_098_TEAM_READY.zip','ZIP laden')+'</div><a class="textAction" href="'+project+'">'+icon('github')+'Projektarchiv ansehen</a></article>';
  }
  if(channel==='release'&&!html)html='<p>Derzeit ist kein fertiges Paket verlinkt.</p>';
- if(channel==='test'&&!items.some(x=>x.sha===meta26.sha||x.name.includes('0_0_23_102_ZWISCHENSTAND_26'))){
-  html+='<article class="filebox"><span class="meta">Entwicklungsnotiz · 31.12.2026</span><h3>Zwischenstand 26 · 0.0.23.102</h3><p>'+meta26.notes+'</p><p>Das Paket ist hier noch nicht zum Download freigegeben.</p>'+(state.admin?'<button class="textAction" id="publish26">'+icon('upload')+'Zwischenstand hochladen</button>':'')+'</article>';
- }
+ if(channel==='test'&&!html)html='<p>'+(isPages&&!state.rootSuccess?(state.rootSuccess===false?'Die Liste auf GitHub ist gerade nicht vollständig verfügbar.':'Die Zwischenstände werden über GitHub geladen.'):'Derzeit ist kein Zwischenstand verlinkt.')+'</p>';
  if(channel==='media'){
   for(const [id,title] of Object.entries(trackNames))html+='<div class="fileline"><strong>'+title+'</strong><div class="btnrow">'+textLink('./assets/'+id+'.mp3','MP3')+textLink('./assets/'+id+'.mid','MIDI')+'</div></div>';
   html+='<p>Die Musikbeispiele wurden für diese Website arrangiert und mit FluidSynth gerendert. Mit den MIDI-Dateien kannst du sie in deinem Studio neu instrumentieren.</p>';
@@ -95,15 +92,36 @@ function renderCatalog(){
  $('#catalog').innerHTML=html;
  all('[data-channel]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.channel===channel));
  all('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);notify('Prüfsumme kopiert.')}catch{openDialog('Prüfsumme','<p>'+esc(b.dataset.copy)+'</p>')}});
- 
+ if(isPages&&state.sources)readNotes(items);
+}
+// Die Downloads bleiben auch bei langsamen oder fehlenden Notizen bedienbar.
+// Bestehende Schaltflächen und geöffnete Notizen beim Nachladen nicht ersetzen.
+let catalogGeneration=0;
+function readNotes(items){
+ const generation=++catalogGeneration;
+ const queue=items.map((item,index)=>({item,index})).filter(({item})=>state.sources.has(item)&&!item.change);
+ async function next(){
+  while(queue.length&&generation===catalogGeneration){
+   const {item,index}=queue.shift();
+   const text=await (item.pending??=fetchNote(state.sources.get(item)));
+   if(!text){delete item.pending;continue}
+   item.change=text;
+   if(generation!==catalogGeneration)continue;
+   const slot=$('#catalog [data-notes="'+index+'"]');
+   if(!slot)continue;
+   slot.closest('article').querySelector('.fallback')?.remove();
+   slot.innerHTML=noteHTML(text,esc,index===0);
+  }
+ }
+ for(let i=0,n=Math.min(3,queue.length);i<n;i++)next();
 }
 async function loadGithub(){
  if(!isPages||githubLoaded)return;
  githubLoaded=true;
  try{
   const get=async url=>{
-   const req=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)});
-   if(!req.ok)throw Error();return req.json()
+   const req=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8500)});
+   if(!req.ok)throw Error();const list=await req.json();if(!Array.isArray(list))throw Error();return list
   };
   const [releases,root]=await Promise.allSettled([get(api),get(contentsApi)]);
   state.rootSuccess=root.status==='fulfilled';
@@ -111,14 +129,15 @@ async function loadGithub(){
   const published=githubItems(releases.value||[]),files=rootItems(root.value||[]);
   state.items=[...published,...files.filter(f=>!published.some(p=>p.name===f.name))];
   state.items.sort((a,b)=>b.name.localeCompare(a.name,'de',{numeric:true}));
+  state.sources=new Map(noteSources(state.items,root.value||[]).map(({item,url})=>[item,url]));
   $('#storageStatus').textContent=state.rootSuccess&&releases.status==='fulfilled'?'':'Ein Teil der GitHub-Liste ist momentan nicht verfügbar.';renderCatalog();
- }catch{githubLoaded=false;$('#storageStatus').textContent='Die GitHub-Liste konnte nicht geladen werden. Die Links zum Projektarchiv bleiben verfügbar.'}
+ }catch{githubLoaded=false;state.rootSuccess=false;renderCatalog();$('#storageStatus').textContent='Die GitHub-Liste konnte nicht geladen werden. Die Links zum Projektarchiv bleiben verfügbar.'}
 }
 all('[data-channel]').forEach(b=>b.onclick=()=>{channel=b.dataset.channel;renderCatalog();loadGithub()});
 if(isPages)new IntersectionObserver(([entry])=>{if(entry.isIntersecting)loadGithub()}).observe($('#downloads'));
 const defaultLegal={
  impressum:'ChronoScaleStudio\nProjektname auf GitHub: annoonna\n\nEntwurf zur internen Prüfung. Die Angaben zum Betreiber, zur Anschrift und zum elektronischen Kontakt sind noch offen.',
- datenschutz:'Entwurf zur internen Prüfung. Die Seite verwendet keine eigenen Werbe- oder Analysewerkzeuge. Bilder, Schrift, Musik und Unterrichtsvideos werden vom jeweiligen Webserver geladen. Bei einem Abruf erhält der Server technisch notwendige Informationen wie die IP-Adresse. Externe Projektlinks führen zu GitHub.\n\n'+(isPages?'Die öffentliche Fassung ist für GitHub Pages vorgesehen. Beim Aufruf des Downloadbereichs fragt der Browser die öffentlichen Releases und Paketnamen im Projektordner bei api.github.com ab.':state.local?'Die lokale Fassung speichert hochgeladene Inhalte auf dem Rechner.':'Die private Online-Fassung verwendet die Anmeldung des Hostingdienstes. Die Redaktion prüft die vom Dienst bestätigte Identität. Hochgeladene Dateien und Beschreibungen liegen bis zur Löschung im Objektspeicher.')+'\n\nVerantwortlicher, tatsächliche Anbieter, Rechtsgrundlagen, Empfänger, Speicherfristen, mögliche Drittlandtransfers und Betroffenenrechte müssen vor einer öffentlichen Freigabe geklärt werden.'
+ datenschutz:'Entwurf zur internen Prüfung. Die Seite verwendet keine eigenen Werbe- oder Analysewerkzeuge. Bilder, Schrift, Musik und Unterrichtsvideos werden vom jeweiligen Webserver geladen. Bei einem Abruf erhält der Server technisch notwendige Informationen wie die IP-Adresse. Externe Projektlinks führen zu GitHub.\n\n'+(isPages?'Die öffentliche Fassung ist für GitHub Pages vorgesehen. Beim Aufruf des Downloadbereichs fragt der Browser die öffentlichen Releases und Paketnamen im Projektordner bei api.github.com ab. Passende Entwicklungsnotizen werden von raw.githubusercontent.com geladen.':state.local?'Die lokale Fassung speichert hochgeladene Inhalte auf dem Rechner.':'Die private Online-Fassung verwendet die Anmeldung des Hostingdienstes. Die Redaktion prüft die vom Dienst bestätigte Identität. Hochgeladene Dateien und Beschreibungen liegen bis zur Löschung im Objektspeicher.')+'\n\nVerantwortlicher, tatsächliche Anbieter, Rechtsgrundlagen, Empfänger, Speicherfristen, mögliche Drittlandtransfers und Betroffenenrechte müssen vor einer öffentlichen Freigabe geklärt werden.'
 };
 function legal(){
  const k=location.hash.slice(1);
